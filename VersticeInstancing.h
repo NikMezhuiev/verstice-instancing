@@ -105,7 +105,7 @@
 //     you call end() with that frame, even if the scene changes in between.
 //     Copy what you need, or keep the frame open until you're done.
 //   * Call end() once for every frame you get. A frame you never end is freed
-//     when the object is deleted.
+//     when the scene is reset or another scene is opened.
 //   * Call begin() and end() from the thread that evaluates the scene, as for
 //     any other object evaluation (normally 3ds Max's main thread). Reading an
 //     open frame is safe from any thread.
@@ -216,7 +216,7 @@ struct Frame
     uint32_t                  reserved1     = 0;
 };
 
-// The interface. Owned by the object: never delete it.
+// The interface. Owned by the plugin: never delete it.
 class IInstancerV1 : public BaseInterface
 {
 public:

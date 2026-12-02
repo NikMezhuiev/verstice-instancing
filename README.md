@@ -23,6 +23,7 @@ copy, whose memory grows with the instance count.
 | SuperClass | `GEOMOBJECT_CLASS_ID` | `GEOMOBJECT_CLASS_ID` |
 | 3ds Max | 2023–2027 | 2023–2027 |
 | Publishes this interface from | 1.2.0 | 1.1.0 |
+| Frames outlive their object from | 1.2.1 | 1.1.1 |
 
 A uScatter field that carries the uScatter Edit modifier evaluates to a third
 class, `Class_ID(0x2af95c14, 0x7b38e2a6)`, which publishes the interface too.
@@ -64,9 +65,10 @@ The header explains each call and every field in full.
 - **Ask the evaluated object**, not the base object.
 - **Transforms are world space.** Each one maps the source's object space
   straight to world space, so don't apply the source node's own transform.
-- **Render the instances whatever the source node's own state:** hidden, not
-  renderable, or on a hidden layer. The source node itself renders where it
-  stands whenever your software would normally render it.
+- **Render the instances whatever the source node's own state:** hidden, with
+  **Renderable** turned off in its Object Properties, or on a hidden layer. The
+  source node itself renders where it stands whenever your software would
+  normally render it.
 - **The instances are final.** The plugin has already applied everything the
   user set, so render every one.
 - **IDs are seeds, not keys.** `kDataIds` gives a 32-bit value per instance for
@@ -101,7 +103,8 @@ The header explains each call and every field in full.
 - [ ] Translates each `SourceBatch::node` once per render and shares it between
       batches and objects that use the same node.
 - [ ] Places instances with `tms`, never composing the source node's transform.
-- [ ] Renders instances of hidden or non-renderable source nodes.
+- [ ] Renders instances of source nodes that are hidden or have **Renderable**
+      turned off.
 - [ ] Skips `GetRenderMesh()` for an object it instanced, and falls back to it
       when `GetInstancer()` or `begin()` returns `nullptr`.
 - [ ] Ends every frame.
@@ -131,12 +134,14 @@ Values 9 to 12 (MAXScript counts from 1) describe this interface:
 |---|---|---|
 | 9 | interface published (1/0) | 1 |
 | 10 | `begin()` calls | 1 or more |
-| 11 | `end()` calls | equal to 10 |
+| 11 | `end()` calls that released a frame | equal to 10 |
 | 12 | frames open now | 0 |
 
-Values 1 to 8 describe the two stock interfaces below. The counters live on the
-object your software asked. A count of 0 means only that this object wasn't
-asked.
+Value 1 is the object's `render_instancing_mode`, and values 2 to 8 describe
+the two stock interfaces below. Values 10 to 12 are kept per node, so they still
+show after 3ds Max replaces the object your software visited, as it does with a
+uScatter Edit object on every change. A count of 0 means your software didn't
+ask for that node.
 
 **The off switch.** `$myField.render_instancing_mode = 0` withholds every
 instancing interface, this one included. Your software should then render the
