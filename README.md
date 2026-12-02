@@ -112,8 +112,8 @@ The header explains each call and every field in full.
 
 **Getting the plugins.** Both install with the Verstice Toolbox
 (https://verstice.io/toolbox). The trials are free. If you're adding support for
-them, write to support@verstice.io: we provide licenses for that, and sample
-scenes with the source and instance counts a correct integration produces.
+them, write to support@verstice.io: Verstice provides licenses for that, and
+sample scenes with the source and instance counts a correct integration produces.
 
 **Memory.** Render a field at, say, 3,000 and then 12,000 instances. With the
 integration working, peak memory barely moves. Without it, it grows with the
@@ -163,12 +163,12 @@ The header's changelog lists what each version added.
 ## License
 
 See `LICENSE.md`. In short: it's free to use for making your software read
-Verstice objects. We ask that you tell us before you release support and credit
-the interface in your notices.
+Verstice objects. It asks that you tell Verstice before you release support and
+credit the interface in your notices.
 
 ## Contact
 
 Verstice: support@verstice.io, https://verstice.io
 
-If you need something the interface doesn't carry, tell us. We'd rather extend
-it than have you work around it.
+If you need something the interface doesn't carry, write to support@verstice.io:
+extending it is better than working around it.
