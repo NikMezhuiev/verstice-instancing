@@ -112,8 +112,7 @@ The header explains each call and every field in full.
 
 **Getting the plugins.** Both install with the Verstice Toolbox
 (https://verstice.io/toolbox). The trials are free. If you're adding support for
-them, write to support@verstice.io: Verstice provides licenses for that, and
-sample scenes with the source and instance counts a correct integration produces.
+them, write to support@verstice.io: Verstice provides licenses for that.
 
 **Memory.** Render a field at, say, 3,000 and then 12,000 instances. With the
 integration working, peak memory barely moves. Without it, it grows with the
